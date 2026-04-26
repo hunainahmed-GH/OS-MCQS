@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS MCQs – Operating Systems Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1c1c2e;
+    --border: #2a2a40;
+    --accent: #7c3aed;
+    --accent2: #a78bfa;
+    --accent3: #34d399;
+    --easy: #34d399;
+    --medium: #fbbf24;
+    --hard: #f87171;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(124,58,237,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,58,237,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* HEADER */
+  header {
+    padding: 48px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .logo-area h1 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, var(--accent2) 0%, var(--accent3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .logo-area p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-easy { background: rgba(52,211,153,0.15); color: var(--easy); border: 1px solid rgba(52,211,153,0.3); }
+  .badge-medium { background: rgba(251,191,36,0.15); color: var(--medium); border: 1px solid rgba(251,191,36,0.3); }
+  .badge-hard { background: rgba(248,113,113,0.15); color: var(--hard); border: 1px solid rgba(248,113,113,0.3); }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    margin: 32px 0 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tab-btn {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 14px 28px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    position: relative;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+
+  .tab-btn.active { color: var(--accent2); }
+
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    border-radius: 2px 2px 0 0;
+  }
+
+  .tab-btn:hover:not(.active) { color: var(--text); }
+
+  /* SECTIONS */
+  .section { padding: 40px 0 80px; display: none; }
+  .section.active { display: block; }
+
+  /* STUDY MODE FILTERS */
+  .filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+    align-items: center;
+  }
+
+  .filter-bar span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-right: 4px;
+  }
+
+  .filter-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    padding: 7px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+  }
+
+  .filter-btn.active, .filter-btn:hover { border-color: var(--accent); color: var(--accent2); background: rgba(124,58,237,0.1); }
+
+  /* MCQ CARD */
+  .mcq-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mcq-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    border-radius: 14px 0 0 14px;
+  }
+
+  .mcq-card.easy::before { background: var(--easy); }
+  .mcq-card.medium::before { background: var(--medium); }
+  .mcq-card.hard::before { background: var(--hard); }
+
+  .mcq-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .q-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .diff-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .diff-tag.easy { background: rgba(52,211,153,0.12); color: var(--easy); }
+  .diff-tag.medium { background: rgba(251,191,36,0.12); color: var(--medium); }
+  .diff-tag.hard { background: rgba(248,113,113,0.12); color: var(--hard); }
+
+  .chapter-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: rgba(124,58,237,0.12);
+    color: var(--accent2);
+    letter-spacing: 0.3px;
+  }
+
+  .q-text {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--white);
+    margin-bottom: 18px;
+  }
+
+  .options-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--surface2);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    transition: background 0.15s;
+  }
+
+  .option-item.correct-option {
+    background: rgba(52,211,153,0.1);
+    border: 1px solid rgba(52,211,153,0.25);
+    color: var(--easy);
+  }
+
+  .opt-letter {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    min-width: 22px;
+    padding: 2px 0;
+    color: var(--accent2);
+  }
+
+  .option-item.correct-option .opt-letter { color: var(--easy); }
+
+  .answer-box {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: rgba(52,211,153,0.06);
+    border-left: 3px solid var(--easy);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .answer-box .ans-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    color: var(--easy);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+
+  .answer-box .ans-text {
+    font-size: 0.88rem;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* QUIZ MODE */
+  .quiz-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+    align-items: center;
+  }
+
+  .quiz-start-info {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.3px;
+  }
+
+  .btn {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 11px 24px;
+    border-radius: 9px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #9333ea);
+    color: white;
+  }
+
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(124,58,237,0.4); }
+
+  .btn-secondary {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent2); }
+
+  .btn-ghost {
+    background: none;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover { color: var(--text); border-color: var(--text); }
+
+  /* Quiz progress */
+  .quiz-progress {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .progress-bar-wrap {
+    flex: 1;
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  .progress-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .quiz-q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    margin-bottom: 24px;
+  }
+
+  .quiz-q-meta {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .quiz-q-text {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  .quiz-options {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .quiz-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 20px;
+    border-radius: 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .quiz-opt:hover:not(.disabled) { border-color: var(--accent); background: rgba(124,58,237,0.08); }
+  .quiz-opt.selected { border-color: var(--accent); background: rgba(124,58,237,0.12); }
+  .quiz-opt.correct { border-color: var(--easy); background: rgba(52,211,153,0.1); color: var(--easy); }
+  .quiz-opt.wrong { border-color: var(--hard); background: rgba(248,113,113,0.1); color: var(--hard); }
+  .quiz-opt.disabled { cursor: default; }
+
+  .quiz-opt-letter {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    min-width: 22px;
+    padding-top: 2px;
+    color: var(--accent2);
+  }
+
+  .quiz-opt.correct .quiz-opt-letter { color: var(--easy); }
+  .quiz-opt.wrong .quiz-opt-letter { color: var(--hard); }
+
+  .quiz-feedback {
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin-top: 16px;
+    font-size: 0.9rem;
+    display: none;
+    line-height: 1.6;
+  }
+
+  .quiz-feedback.correct { background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.25); color: var(--easy); }
+  .quiz-feedback.wrong { background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.25); color: var(--hard); }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  /* Results */
+  .results-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px;
+    text-align: center;
+  }
+
+  .results-score {
+    font-size: 5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent2), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .results-label { font-family: 'Space Mono', monospace; font-size: 0.8rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 24px; }
+
+  .results-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Space Mono', monospace; font-size: 1.6rem; font-weight: 700; }
+  .stat-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .stat-item.c .stat-num { color: var(--easy); }
+  .stat-item.w .stat-num { color: var(--hard); }
+  .stat-item.t .stat-num { color: var(--accent2); }
+
+  .review-section { margin-top: 40px; text-align: left; }
+  .review-section h3 { font-size: 1rem; font-weight: 700; margin-bottom: 16px; color: var(--accent2); }
+
+  .review-item {
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 0.87rem;
+    line-height: 1.5;
+    border-left: 3px solid;
+  }
+
+  .review-item.c { background: rgba(52,211,153,0.06); border-color: var(--easy); }
+  .review-item.w { background: rgba(248,113,113,0.06); border-color: var(--hard); }
+  .review-item .ri-q { font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .review-item .ri-ans { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--muted); }
+  .review-item.c .ri-ans { color: var(--easy); }
+  .review-item.w .ri-ans { color: var(--hard); }
+
+  /* Quiz type selector */
+  .quiz-type-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .quiz-type-card {
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .quiz-type-card:hover, .quiz-type-card.selected {
+    border-color: var(--accent);
+    background: rgba(124,58,237,0.08);
+  }
+
+  .quiz-type-card .qtc-icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .quiz-type-card .qtc-title { font-weight: 700; font-size: 0.9rem; color: var(--white); margin-bottom: 4px; }
+  .quiz-type-card .qtc-sub { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--muted); }
+
+  #quiz-setup { display: block; }
+  #quiz-active { display: none; }
+  #quiz-results { display: none; }
+
+  .hidden { display: none !important; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  @media (max-width: 600px) {
+    .mcq-card { padding: 20px; }
+    .quiz-q-card { padding: 24px; }
+    .results-card { padding: 28px; }
+    .tab-btn { padding: 12px 16px; font-size: 0.82rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-inner">
+      <div class="logo-area">
+        <h1>OS MCQs</h1>
+        <p>Operating Systems · Chapters 1–6 · 60 Questions</p>
+      </div>
+      <div class="badge-row">
+        <span class="badge badge-easy">20 Easy</span>
+        <span class="badge badge-medium">20 Medium</span>
+        <span class="badge badge-hard">20 Hard</span>
+      </div>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('study')">📖 Study Mode</button>
+      <button class="tab-btn" onclick="switchTab('quiz')">⚡ Quiz Mode</button>
+    </div>
+  </header>
+
+  <!-- STUDY MODE -->
+  <div id="study-section" class="section active">
+    <div class="filter-bar">
+      <span>Filter:</span>
+      <button class="filter-btn active" onclick="filterCards('all', this)">All (60)</button>
+      <button class="filter-btn" onclick="filterCards('easy', this)">Easy (20)</button>
+      <button class="filter-btn" onclick="filterCards('medium', this)">Medium (20)</button>
+      <button class="filter-btn" onclick="filterCards('hard', this)">Hard (20)</button>
+    </div>
+    <div id="study-cards"></div>
+  </div>
+
+  <!-- QUIZ MODE -->
+  <div id="quiz-section" class="section">
+    <div id="quiz-setup">
+      <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:8px;color:var(--white)">Choose Your Quiz</h2>
+      <p style="font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--muted);margin-bottom:28px;">Select a difficulty or mix it up with all questions.</p>
+
+      <div class="quiz-type-grid">
+        <div class="quiz-type-card selected" data-type="all" onclick="selectQuizType(this)">
+          <div class="qtc-icon">🎯</div>
+          <div class="qtc-title">All Questions</div>
+          <div class="qtc-sub">60 questions · mixed</div>
+        </div>
+        <div class="quiz-type-card" data-type="easy" onclick="selectQuizType(this)">
+          <div class="qtc-icon">🟢</div>
+          <div class="qtc-title">Easy</div>
+          <div class="qtc-sub">20 questions</div>
+        </div>
+        <div class="quiz-type-card" data-type="medium" onclick="selectQuizType(this)">
+          <div class="qtc-icon">🟡</div>
+          <div class="qtc-title">Medium</div>
+          <div class="qtc-sub">20 questions</div>
+        </div>
+        <div class="quiz-type-card" data-type="hard" onclick="selectQuizType(this)">
+          <div class="qtc-icon">🔴</div>
+          <div class="qtc-title">Hard</div>
+          <div class="qtc-sub">20 questions</div>
+        </div>
+      </div>
+
+      <div class="quiz-controls">
+        <button class="btn btn-primary" onclick="startQuiz()">Start Quiz →</button>
+        <span class="quiz-start-info">Questions are shuffled each time.</span>
+      </div>
+    </div>
+
+    <div id="quiz-active">
+      <div class="quiz-progress">
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+        <span class="progress-text" id="progress-text">0 / 0</span>
+      </div>
+
+      <div class="quiz-q-card" id="quiz-q-card">
+        <div class="quiz-q-meta" id="quiz-q-meta"></div>
+        <div class="quiz-q-text" id="quiz-q-text"></div>
+        <ul class="quiz-options" id="quiz-options"></ul>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" onclick="prevQuestion()">← Prev</button>
+        <button class="btn btn-primary" id="quiz-next-btn" onclick="nextQuestion()">Next →</button>
+      </div>
+    </div>
+
+    <div id="quiz-results">
+      <div class="results-card" id="results-card"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const MCQs = [
+  // ===================== EASY (1-20) =====================
+  {
+    id: 1, difficulty: 'easy', chapter: 'Ch.1 Introduction',
+    q: 'What is an Operating System?',
+    opts: ['A hardware device', 'An interface between a user and computer hardware', 'A type of programming language', 'A network protocol'],
+    ans: 1,
+    exp: 'An OS acts as an intermediary between a computer user and the computer hardware, managing resources and providing services.'
+  },
+  {
+    id: 2, difficulty: 'easy', chapter: 'Ch.1 Introduction',
+    q: 'Which of the following is NOT a primary goal of an Operating System?',
+    opts: ['Make the computer convenient to use', 'Use hardware efficiently', 'Design circuit boards', 'Execute user programs'],
+    ans: 2,
+    exp: 'OS goals include making the computer convenient, using hardware efficiently, and executing user programs. Designing circuit boards is a hardware engineering task.'
+  },
+  {
+    id: 3, difficulty: 'easy', chapter: 'Ch.1 Introduction',
+    q: 'What is the bootstrap program typically stored in?',
+    opts: ['Hard disk', 'RAM', 'ROM or EPROM (firmware)', 'Cache memory'],
+    ans: 2,
+    exp: 'The bootstrap program is loaded at power-up and is typically stored in ROM or EPROM, collectively referred to as firmware.'
+  },
+  {
+    id: 4, difficulty: 'easy', chapter: 'Ch.1 Introduction',
+    q: 'What is a process?',
+    opts: ['A stored file on disk', 'A program in execution', 'A type of memory', 'An I/O device'],
+    ans: 1,
+    exp: 'A process is defined as a program in execution. It requires resources (CPU, memory, I/O) to accomplish its tasks.'
+  },
+  {
+    id: 5, difficulty: 'easy', chapter: 'Ch.2 OS Structure',
+    q: 'What does GUI stand for?',
+    opts: ['General Unified Interface', 'Graphical User Interface', 'Global Unix Integration', 'General User Input'],
+    ans: 1,
+    exp: 'GUI stands for Graphical User Interface — a user-friendly desktop metaphor interface using mouse, keyboard, and icons.'
+  },
+  {
+    id: 6, difficulty: 'easy', chapter: 'Ch.2 OS Structure',
+    q: 'Which of the following is a common API used with POSIX-based systems?',
+    opts: ['Win32 API', 'POSIX API', 'Java API', 'DirectX API'],
+    ans: 1,
+    exp: 'The POSIX API is used for POSIX-based systems. Win32 API is for Windows, and Java API is for the JVM.'
+  },
+  {
+    id: 7, difficulty: 'easy', chapter: 'Ch.2 OS Structure',
+    q: 'What are the two modes of processor operation in modern computers?',
+    opts: ['Fast mode and slow mode', 'User mode and kernel mode', 'Read mode and write mode', 'Single mode and multi mode'],
+    ans: 1,
+    exp: 'Modern processors have user mode (non-privilege instructions only) and kernel mode (all instructions). This is called dual-mode operation.'
+  },
+  {
+    id: 8, difficulty: 'easy', chapter: 'Ch.3a Process Concept',
+    q: 'Which process state means the process is waiting to be assigned to a processor?',
+    opts: ['New', 'Running', 'Ready', 'Waiting'],
+    ans: 2,
+    exp: 'The "Ready" state means a process is in memory and waiting to be assigned to a CPU for execution.'
+  },
+  {
+    id: 9, difficulty: 'easy', chapter: 'Ch.3a Process Concept',
+    q: 'What does PCB stand for?',
+    opts: ['Process Control Block', 'Program Code Buffer', 'Processor Cache Base', 'Primary Control Bus'],
+    ans: 0,
+    exp: 'PCB stands for Process Control Block. It contains all information associated with a specific process, including PID, state, program counter, etc.'
+  },
+  {
+    id: 10, difficulty: 'easy', chapter: 'Ch.3a Process Concept',
+    q: 'Which section of a process stores global variables?',
+    opts: ['Stack', 'Heap', 'Text section', 'Data section'],
+    ans: 3,
+    exp: 'The data section stores global variables. The stack stores function parameters and local variables, and the heap stores dynamically allocated memory.'
+  },
+  {
+    id: 11, difficulty: 'easy', chapter: 'Ch.3b IPC',
+    q: 'What does IPC stand for?',
+    opts: ['Input Process Control', 'Interprocess Communication', 'Integrated Protocol Channel', 'Internal Process Code'],
+    ans: 1,
+    exp: 'IPC stands for Interprocess Communication — the mechanisms that allow cooperating processes to communicate and synchronize.'
+  },
+  {
+    id: 12, difficulty: 'easy', chapter: 'Ch.3b IPC',
+    q: 'Which two operations does the message-passing facility provide at minimum?',
+    opts: ['read() and write()', 'open() and close()', 'send() and receive()', 'create() and delete()'],
+    ans: 2,
+    exp: 'Message passing provides at least two operations: send(message) and receive(message), allowing processes to communicate.'
+  },
+  {
+    id: 13, difficulty: 'easy', chapter: 'Ch.4 Threads',
+    q: 'What is a thread?',
+    opts: ['A type of file in OS', 'A fundamental unit of CPU utilization within a process', 'A network connection', 'A hardware interrupt'],
+    ans: 1,
+    exp: 'A thread is a fundamental unit of CPU utilization. It defines a sequential execution stream within a process.'
+  },
+  {
+    id: 14, difficulty: 'easy', chapter: 'Ch.4 Threads',
+    q: 'A traditional (heavyweight) process contains how many threads?',
+    opts: ['Zero', 'One (single thread of control)', 'Two', 'Unlimited'],
+    ans: 1,
+    exp: 'A traditional process has a single thread of control, meaning it can perform only one task at a time.'
+  },
+  {
+    id: 15, difficulty: 'easy', chapter: 'Ch.5 Scheduling',
+    q: 'Which scheduling algorithm assigns the CPU to the process that requested it first?',
+    opts: ['Round Robin', 'Priority Scheduling', 'First-Come First-Served (FCFS)', 'Shortest Job First (SJF)'],
+    ans: 2,
+    exp: 'FCFS (First-Come First-Served) assigns the CPU to processes in the order they arrive in the ready queue.'
+  },
+  {
+    id: 16, difficulty: 'easy', chapter: 'Ch.5 Scheduling',
+    q: 'What is dispatch latency?',
+    opts: ['Time a process waits in the queue', 'Time it takes for the dispatcher to stop one process and start another', 'Time to complete all processes', 'Time for context switch overhead only'],
+    ans: 1,
+    exp: 'Dispatch latency is the time it takes for the dispatcher to stop one process and start another running — it includes context switching and switching to user mode.'
+  },
+  {
+    id: 17, difficulty: 'easy', chapter: 'Ch.6 Synchronization',
+    q: 'What is a race condition?',
+    opts: ['A scheduling algorithm', 'A situation where concurrent access to shared data leads to unpredictable outcomes', 'A type of deadlock', 'A hardware fault'],
+    ans: 1,
+    exp: 'A race condition occurs when several processes access and manipulate the same data concurrently and the outcome depends on the order of access.'
+  },
+  {
+    id: 18, difficulty: 'easy', chapter: 'Ch.6 Synchronization',
+    q: 'What is a semaphore?',
+    opts: ['A hardware component', 'A network protocol', 'A synchronization tool represented as an integer variable', 'A type of file system'],
+    ans: 2,
+    exp: 'A semaphore is a synchronization tool — an integer variable accessed only through two atomic operations: wait() and signal().'
+  },
+  {
+    id: 19, difficulty: 'easy', chapter: 'Ch.1 Introduction',
+    q: 'What is the kernel of an operating system?',
+    opts: ['The user interface', 'The one program running at all times on the computer', 'A type of processor', 'An application program'],
+    ans: 1,
+    exp: 'The kernel is the core program of the OS that runs at all times. It manages hardware and provides basic services.'
+  },
+  {
+    id: 20, difficulty: 'easy', chapter: 'Ch.5 Scheduling',
+    q: 'What does CPU utilization measure?',
+    opts: ['Number of processes completed per time unit', 'How busy the CPU is kept', 'Time from process creation to completion', 'Amount of memory used'],
+    ans: 1,
+    exp: 'CPU utilization measures how busy (how much of the time) the CPU is kept doing useful work — the goal is to maximize it.'
+  },
+
+  // ===================== MEDIUM (21-40) =====================
+  {
+    id: 21, difficulty: 'medium', chapter: 'Ch.1 Introduction',
+    q: 'What is the "convoy effect" in FCFS scheduling?',
+    opts: ['All processes arrive at the same time', 'Short processes wait for a long process to release the CPU first', 'Processes travel in round-robin order', 'A process repeatedly preempts others'],
+    ans: 1,
+    exp: 'The convoy effect in FCFS occurs when short processes get stuck waiting behind a long-running process, leading to high average waiting times.'
+  },
+  {
+    id: 22, difficulty: 'medium', chapter: 'Ch.2 OS Structure',
+    q: 'What is the key advantage of Symmetric Multiprocessing (SMP) over Asymmetric Multiprocessing?',
+    opts: ['Each processor has a dedicated task', 'A master processor assigns all work', 'All processors serve as peers and can perform all OS tasks', 'SMP uses less power'],
+    ans: 2,
+    exp: 'In SMP, each processor can perform all tasks within the OS and all serve as peers — no master-slave relationship exists, unlike AMP.'
+  },
+  {
+    id: 23, difficulty: 'medium', chapter: 'Ch.2 OS Structure',
+    q: 'What is a system call?',
+    opts: ['A call to a hardware device', 'A user program\'s request for the OS to perform a privileged instruction', 'A type of interrupt', 'A network request'],
+    ans: 1,
+    exp: 'A system call allows a user program to request the OS to perform privileged instructions that are reserved for the OS (kernel mode).'
+  },
+  {
+    id: 24, difficulty: 'medium', chapter: 'Ch.3a Process Concept',
+    q: 'What is a context switch?',
+    opts: ['Changing the OS from one computer to another', 'Saving the state of one process and loading the state of another', 'Changing the priority of a process', 'Switching between user and kernel mode'],
+    ans: 1,
+    exp: 'A context switch involves saving the state (context data) of the current process and loading the saved state of the next process scheduled to run.'
+  },
+  {
+    id: 25, difficulty: 'medium', chapter: 'Ch.3a Process Concept',
+    q: 'What does the long-term scheduler control?',
+    opts: ['Which process gets the CPU next', 'The degree of multiprogramming', 'The number of threads per process', 'Swapping processes in and out of memory'],
+    ans: 1,
+    exp: 'The long-term scheduler controls the degree of multiprogramming — the maximum number of processes that can reside in memory concurrently.'
+  },
+  {
+    id: 26, difficulty: 'medium', chapter: 'Ch.3a Process Concept',
+    q: 'What is the difference between an I/O-bound and a CPU-bound process?',
+    opts: ['I/O-bound processes use more memory; CPU-bound use more disk', 'I/O-bound spend more time doing I/O; CPU-bound spend more time on computation', 'I/O-bound are higher priority; CPU-bound are lower priority', 'There is no difference'],
+    ans: 1,
+    exp: 'I/O-bound processes spend most of their time doing I/O rather than computation. CPU-bound processes spend more time on computations.'
+  },
+  {
+    id: 27, difficulty: 'medium', chapter: 'Ch.3b IPC',
+    q: 'In the producer-consumer problem, what happens when the consumer tries to consume from an empty buffer?',
+    opts: ['The consumer terminates', 'The consumer must wait (synchronization is required)', 'The buffer auto-fills with zeros', 'A new producer is created'],
+    ans: 1,
+    exp: 'The consumer should not consume an item that has not been produced. Proper synchronization must prevent the consumer from accessing an empty buffer.'
+  },
+  {
+    id: 28, difficulty: 'medium', chapter: 'Ch.3b IPC',
+    q: 'What is the difference between direct and indirect communication in message passing?',
+    opts: ['Direct uses mailboxes; indirect names processes explicitly', 'Direct names each process explicitly; indirect uses mailboxes or ports', 'There is no practical difference', 'Direct is faster; indirect is more secure'],
+    ans: 1,
+    exp: 'In direct communication, processes name each other explicitly (send(P, msg)). In indirect communication, messages go through mailboxes or ports.'
+  },
+  {
+    id: 29, difficulty: 'medium', chapter: 'Ch.4 Threads',
+    q: 'In the Many-to-One threading model, what is the main disadvantage?',
+    opts: ['Too many kernel threads are created', 'One thread blocking causes ALL threads in that process to block', 'Threads cannot share memory', 'It requires special hardware'],
+    ans: 1,
+    exp: 'In Many-to-One, many user-level threads map to a single kernel thread. If one thread makes a blocking system call, all threads block.'
+  },
+  {
+    id: 30, difficulty: 'medium', chapter: 'Ch.4 Threads',
+    q: 'Which resources does a thread share with other threads in the same process?',
+    opts: ['Stack and registers only', 'Code section, data section, and OS resources', 'Nothing — threads are fully isolated', 'Only the heap'],
+    ans: 1,
+    exp: 'Threads within the same process share the code section, data section, and OS resources. Each thread has its own stack, registers, and program counter.'
+  },
+  {
+    id: 31, difficulty: 'medium', chapter: 'Ch.5 Scheduling',
+    q: 'Which scheduling algorithm can cause starvation, and what is its solution?',
+    opts: ['FCFS; use Round Robin instead', 'Priority Scheduling; use aging to gradually increase process priority', 'SJF; use preemption', 'Round Robin; increase the quantum size'],
+    ans: 1,
+    exp: 'Priority Scheduling can cause starvation — low priority processes may never execute. Aging solves this by gradually increasing the priority of waiting processes.'
+  },
+  {
+    id: 32, difficulty: 'medium', chapter: 'Ch.5 Scheduling',
+    q: 'In Round Robin scheduling with n processes and time quantum q, what is the maximum time any process waits?',
+    opts: ['n × q', '(n-1) × q', 'q / n', 'n / q'],
+    ans: 1,
+    exp: 'With n processes and time quantum q, no process waits more than (n-1)q time units before getting a turn on the CPU.'
+  },
+  {
+    id: 33, difficulty: 'medium', chapter: 'Ch.6 Synchronization',
+    q: 'What are the three requirements for a correct solution to the Critical Section Problem?',
+    opts: ['Speed, Fairness, Priority', 'Mutual Exclusion, Progress, Bounded Waiting', 'Deadlock, Starvation, Livelock prevention', 'Synchronization, Serialization, Isolation'],
+    ans: 1,
+    exp: 'The three requirements are: (1) Mutual Exclusion — only one process in CS at a time; (2) Progress — selection cannot be postponed indefinitely; (3) Bounded Waiting — limit on times others enter before a waiting process.'
+  },
+  {
+    id: 34, difficulty: 'medium', chapter: 'Ch.6 Synchronization',
+    q: 'What is busy waiting (spin lock)?',
+    opts: ['A process that consumes CPU cycles while waiting for a condition to become true', 'A process that sleeps while waiting', 'A deadlock condition', 'A scheduling algorithm'],
+    ans: 0,
+    exp: 'Busy waiting (spin lock) means continuously testing a variable until some value appears, consuming CPU cycles without doing useful work.'
+  },
+  {
+    id: 35, difficulty: 'medium', chapter: 'Ch.6 Synchronization',
+    q: 'In Peterson\'s Solution, which two variables are shared between the two processes?',
+    opts: ['lock and flag', 'turn and flag[]', 'counter and mutex', 'semaphore and monitor'],
+    ans: 1,
+    exp: 'Peterson\'s Solution uses two shared variables: "turn" (an integer indicating whose turn it is) and "flag[]" (a boolean array indicating if a process wants to enter the CS).'
+  },
+  {
+    id: 36, difficulty: 'medium', chapter: 'Ch.2 OS Structure',
+    q: 'What is the purpose of the mode bit in a processor?',
+    opts: ['Determines processor clock speed', 'Indicates whether the processor is in user mode (1) or kernel mode (0)', 'Controls memory allocation', 'Manages interrupt priority'],
+    ans: 1,
+    exp: 'The mode bit indicates the current mode: mode bit = 1 means user mode (non-privileged instructions only), mode bit = 0 means kernel mode (all instructions allowed).'
+  },
+  {
+    id: 37, difficulty: 'medium', chapter: 'Ch.3a Process Concept',
+    q: 'What is thrashing in the context of multiprogramming?',
+    opts: ['Excessive paging causing performance degradation', 'CPU running at 100% for too long', 'Processes fighting over I/O resources', 'A scheduling algorithm failure'],
+    ans: 0,
+    exp: 'Thrashing occurs when the degree of multiprogramming is too high — processes spend more time swapping pages than executing, severely degrading performance.'
+  },
+  {
+    id: 38, difficulty: 'medium', chapter: 'Ch.4 Threads',
+    q: 'What does a Thread Control Block (TCB) contain?',
+    opts: ['Process ID, memory map, open files', 'Thread ID, program counter, registers, stack pointer', 'I/O device information, priority queue', 'Global variables, heap, code section'],
+    ans: 1,
+    exp: 'A Thread Control Block (TCB) contains thread ID, program counter, registers, stack, and a small control block — the minimal information needed for thread execution.'
+  },
+  {
+    id: 39, difficulty: 'medium', chapter: 'Ch.5 Scheduling',
+    q: 'What is preemptive scheduling?',
+    opts: ['The CPU cannot be taken from a process until it voluntarily gives it up', 'The OS can forcibly remove the CPU from a process and give it to another', 'The process schedules its own execution', 'Only the highest-priority process ever runs'],
+    ans: 1,
+    exp: 'Preemptive scheduling means the OS can forcibly take the CPU away from a running process (e.g., when a higher-priority process arrives or a time quantum expires).'
+  },
+  {
+    id: 40, difficulty: 'medium', chapter: 'Ch.3b IPC',
+    q: 'What is zero-capacity buffering in message passing?',
+    opts: ['Infinite buffer space', 'A buffer holding exactly n messages', 'No buffer — sender blocks until receiver receives the message', 'A buffer that discards messages when full'],
+    ans: 2,
+    exp: 'Zero-capacity (zero messages) buffering means the link cannot hold any waiting messages. The sender MUST block until the receiver receives each message (rendezvous).'
+  },
+
+  // ===================== HARD (41-60) =====================
+  {
+    id: 41, difficulty: 'hard', chapter: 'Ch.5 Scheduling',
+    q: 'Given processes P1(burst=24), P2(burst=3), P3(burst=3) arriving in order P1, P2, P3, what is the average waiting time under FCFS?',
+    opts: ['3 ms', '10 ms', '17 ms', '27 ms'],
+    ans: 2,
+    exp: 'P1 waits 0ms, P2 waits 24ms, P3 waits 27ms. Average = (0+24+27)/3 = 51/3 = 17ms.'
+  },
+  {
+    id: 42, difficulty: 'hard', chapter: 'Ch.5 Scheduling',
+    q: 'In SJF non-preemptive with P1(arr=0,burst=7), P2(arr=2,burst=4), P3(arr=4,burst=1), P4(arr=5,burst=4), what is the average waiting time?',
+    opts: ['3 ms', '4 ms', '4 ms (actually (0+6+3+7)/4)', '(0+6+3+7)/4 = 4 ms'],
+    ans: 3,
+    exp: 'P1 starts at 0 (waits 0), P3 goes at 7 (waits 3), P2 goes at 8 (waits 6), P4 goes at 12 (waits 7). Average = (0+6+3+7)/4 = 16/4 = 4ms.'
+  },
+  {
+    id: 43, difficulty: 'hard', chapter: 'Ch.6 Synchronization',
+    q: 'Why does the Strict Alternation (Algorithm 1) fail the Progress requirement?',
+    opts: ['It does not enforce mutual exclusion', 'A faster process is blocked even when the slower process is in its non-critical section', 'It allows two processes in the critical section simultaneously', 'It creates deadlock on entry'],
+    ans: 1,
+    exp: 'Strict Alternation uses a turn variable forcing alternation. If P0 finishes its CS and sets turn=1 but P1\'s non-critical section is very fast, P1 sets turn=0, but P0 is still in its non-critical section — P1 must wait even though the CS is free. This violates Progress.'
+  },
+  {
+    id: 44, difficulty: 'hard', chapter: 'Ch.6 Synchronization',
+    q: 'Why does Lock Variables (Algorithm 2) fail the Progress requirement?',
+    opts: ['It does not initialize flags properly', 'Improper context switching between flag setting and checking can cause deadlock', 'Both processes can read the same flag value', 'It has no exit section'],
+    ans: 1,
+    exp: 'If P0 sets flag[0]=true, then context switches before entering the while loop, and P1 sets flag[1]=true — now both processes see each other\'s flag as true and both spin indefinitely (deadlock).'
+  },
+  {
+    id: 45, difficulty: 'hard', chapter: 'Ch.6 Synchronization',
+    q: 'Peterson\'s Solution satisfies all three critical section requirements. Which property does the "turn" variable specifically help guarantee?',
+    opts: ['Mutual Exclusion', 'Progress and Bounded Waiting together', 'Only Bounded Waiting', 'It helps guarantee Progress by breaking the symmetry when both processes want to enter'],
+    ans: 3,
+    exp: 'The "turn" variable breaks symmetry. If both processes want to enter the CS simultaneously, both set their flags and set turn to the other. Only the one that set turn last will spin, allowing the other to proceed — ensuring progress and bounded waiting.'
+  },
+  {
+    id: 46, difficulty: 'hard', chapter: 'Ch.6 Synchronization',
+    q: 'What is the difference between a counting semaphore and a binary semaphore?',
+    opts: ['No difference — both range from 0 to 1', 'Counting semaphore can range over unrestricted domain; binary semaphore ranges only between 0 and 1', 'Binary semaphore is more efficient; counting is for large systems', 'Counting semaphore uses P/V; binary uses wait/signal'],
+    ans: 1,
+    exp: 'A counting semaphore\'s integer value can range over an unrestricted domain (useful for managing a pool of resources). A binary semaphore ranges only between 0 and 1 (similar to a mutex lock).'
+  },
+  {
+    id: 47, difficulty: 'hard', chapter: 'Ch.5 Scheduling',
+    q: 'In preemptive SJF (SRTF) with P1(arr=0,burst=8), P2(arr=1,burst=4), P3(arr=2,burst=9), P4(arr=3,burst=5), what is the average waiting time?',
+    opts: ['5.75 ms', '6.5 ms', '4 ms', '7 ms'],
+    ans: 1,
+    exp: 'Using the Gantt chart: P1(0-1), P2(1-5), P4(5-10), P1(10-17), P3(17-26). Wait: P1=(10-1)=9, P2=(1-1)=0, P3=(17-2)=15, P4=(5-3)=2. Avg=(9+0+15+2)/4=26/4=6.5ms.'
+  },
+  {
+    id: 48, difficulty: 'hard', chapter: 'Ch.4 Threads',
+    q: 'Why is the Many-to-Many threading model considered superior to both Many-to-One and One-to-One?',
+    opts: ['It uses less memory than both', 'It avoids blocking (unlike M:1) while not limiting thread count with kernel overhead (unlike 1:1)', 'It is the simplest to implement', 'It only works on multicore systems'],
+    ans: 1,
+    exp: 'M:M combines advantages: unlike Many-to-One, one blocking thread doesn\'t block all; unlike One-to-One, there is no restriction on thread count due to kernel thread overhead. The OS can create sufficient kernel threads dynamically.'
+  },
+  {
+    id: 49, difficulty: 'hard', chapter: 'Ch.3a Process Concept',
+    q: 'In exponential averaging for SJF burst prediction with α=0.5, τ₀=10, and t₁=6 (actual burst), what is τ₁ (next predicted burst)?',
+    opts: ['8 ms', '10 ms', '6 ms', '16 ms'],
+    ans: 0,
+    exp: 'τ(n+1) = α × t(n) + (1-α) × τ(n) = 0.5 × 6 + 0.5 × 10 = 3 + 5 = 8ms.'
+  },
+  {
+    id: 50, difficulty: 'hard', chapter: 'Ch.2 OS Structure',
+    q: 'What is the main architectural difference between a monolithic kernel and a microkernel?',
+    opts: ['Monolithic is slower; microkernel is faster', 'Monolithic runs all OS services in kernel space; microkernel runs only minimal services in kernel space and uses message passing for the rest', 'Monolithic supports more devices; microkernel supports fewer', 'There is no practical difference in modern OSes'],
+    ans: 1,
+    exp: 'A monolithic kernel runs all OS services (file system, drivers, networking) in kernel space. A microkernel keeps only essential services in kernel space and communicates with user-space servers via message passing, improving modularity and safety.'
+  },
+  {
+    id: 51, difficulty: 'hard', chapter: 'Ch.3b IPC',
+    q: 'If three processes P1, P2, P3 share mailbox A, and P1 sends a message, which process receives it?',
+    opts: ['Always P2 (first registered)', 'Always P3 (last registered)', 'It depends on the OS implementation policy (e.g., arbitrary selection, limiting to two, or one receiver at a time)', 'Both P2 and P3 receive it simultaneously'],
+    ans: 2,
+    exp: 'The standard answer depends on OS policy. The OS may allow only two processes to share the link, allow only one receive at a time, or arbitrarily select the receiver and notify the sender.'
+  },
+  {
+    id: 52, difficulty: 'hard', chapter: 'Ch.6 Synchronization',
+    q: 'What does the Test-and-Set hardware instruction guarantee that software solutions cannot?',
+    opts: ['Faster execution', 'Atomicity — the test and modification of a word happen as a single uninterruptible operation', 'Lower priority for critical section', 'Support for unlimited processes'],
+    ans: 1,
+    exp: 'Test-and-Set is an atomic hardware instruction — both the test (read) and set (write) happen as a single indivisible operation. Software-only solutions cannot guarantee this atomicity, making them vulnerable to race conditions between the check and the action.'
+  },
+  {
+    id: 53, difficulty: 'hard', chapter: 'Ch.4 Threads',
+    q: 'What is the key reason why creating a new thread is significantly cheaper than creating a new process?',
+    opts: ['Threads require no memory allocation at all', 'Thread creation only requires allocating a register set, stack, and priority — not a new memory map (address space)', 'Threads do not need scheduling', 'Processes require network access during creation'],
+    ans: 1,
+    exp: 'Creating a process requires allocating PCB, a full memory map (heap, data, text, stack), open files list, and environment variables. Thread creation only needs a register set, stack, and priority — it shares the process\'s existing address space.'
+  },
+  {
+    id: 54, difficulty: 'hard', chapter: 'Ch.3a Process Concept',
+    q: 'What is medium-term scheduling and why is it used?',
+    opts: ['It selects which process runs on the CPU every few seconds', 'It temporarily removes processes from memory (swap-out) to reduce thrashing and improve process mix, then reintroduces them (swap-in)', 'It adjusts thread priorities in real time', 'It handles I/O requests from processes'],
+    ans: 1,
+    exp: 'Medium-term scheduling involves swapping processes: swap-out removes inactive processes from memory to free space and reduce thrashing, while swap-in reintroduces them later, continuing from where they left off. It helps maintain a good mix of I/O-bound and CPU-bound processes.'
+  },
+  {
+    id: 55, difficulty: 'hard', chapter: 'Ch.5 Scheduling',
+    q: 'What happens in Round Robin scheduling when the time quantum q is made very large?',
+    opts: ['It behaves like FCFS', 'It behaves like SJF', 'Context switches happen more frequently', 'Starvation increases'],
+    ans: 0,
+    exp: 'When q is very large, each process runs to completion before being preempted (since its burst is shorter than q). This degenerates to FCFS behavior. Conversely, very small q causes excessive context switches.'
+  },
+  {
+    id: 56, difficulty: 'hard', chapter: 'Ch.6 Synchronization',
+    q: 'In semaphore implementation WITHOUT busy waiting, what operations are used instead of spinning?',
+    opts: ['Polling and yield()', 'block() — suspends the process onto a waiting queue; wakeup() — moves a process from waiting queue to ready queue', 'sleep() and wake() system calls', 'lock() and unlock() primitives'],
+    ans: 1,
+    exp: 'Semaphore with no busy waiting uses block() to place a process on the semaphore\'s waiting queue (blocking instead of spinning), and wakeup() to move a waiting process to the ready queue when the semaphore is released.'
+  },
+  {
+    id: 57, difficulty: 'hard', chapter: 'Ch.2 OS Structure',
+    q: 'In clustered systems, what is the difference between asymmetric and symmetric clustering?',
+    opts: ['Asymmetric uses more nodes than symmetric', 'Asymmetric has one machine in hot-standby monitoring the active server; symmetric has multiple nodes all running applications and monitoring each other', 'Symmetric requires a SAN; asymmetric does not', 'Asymmetric is for HPC; symmetric is for failover only'],
+    ans: 1,
+    exp: 'In asymmetric clustering, one machine is in hot-standby mode monitoring the active server. In symmetric clustering, multiple nodes run applications simultaneously and monitor each other — providing both high availability and better resource utilization.'
+  },
+  {
+    id: 58, difficulty: 'hard', chapter: 'Ch.3b IPC',
+    q: 'In blocking (synchronous) send vs non-blocking (asynchronous) send, what is the fundamental trade-off?',
+    opts: ['Blocking send is faster; non-blocking is safer', 'Blocking send guarantees delivery before proceeding (tight synchronization) but stalls the sender; non-blocking allows sender to continue immediately but requires buffering and may lose messages if buffer overflows', 'Non-blocking has no buffer at all', 'They are functionally identical at the OS level'],
+    ans: 1,
+    exp: 'Blocking (synchronous) send suspends the sender until the receiver has received the message — guaranteed delivery but the sender cannot continue. Non-blocking (async) send returns immediately and uses a buffer to hold messages, allowing concurrency but requiring buffer management.'
+  },
+  {
+    id: 59, difficulty: 'hard', chapter: 'Ch.6 Synchronization',
+    q: 'Why is disabling interrupts NOT a practical solution for the critical section problem on multiprocessor systems?',
+    opts: ['It is too slow on single-processor systems', 'Disabling interrupts on one CPU does not prevent other CPUs from accessing shared data — it only works locally and is too inefficient and non-scalable', 'Interrupt disabling is illegal in modern OSes', 'It permanently disables all interrupts'],
+    ans: 1,
+    exp: 'Disabling interrupts only prevents context switches on the LOCAL CPU. On multiprocessor systems, other CPUs can still execute concurrently and access shared data. It is also generally too inefficient and makes the system non-scalable.'
+  },
+  {
+    id: 60, difficulty: 'hard', chapter: 'Ch.1 Introduction',
+    q: 'An operating system is described as "interrupt driven." What does this specifically mean about how the OS operates?',
+    opts: ['The OS constantly polls all devices in a loop', 'The OS sits idle and is only activated when hardware, software, or timer interrupts occur — each event triggers the appropriate interrupt service routine', 'The OS runs continuously without stopping', 'Interrupts are only used for error handling'],
+    ans: 1,
+    exp: 'An interrupt-driven OS sits idle when there are no processes to execute, no I/O to service, and no users to respond to. When an event occurs, it generates an interrupt, which transfers control to the OS via the interrupt vector to execute the appropriate interrupt service routine.'
+  }
+];
+
+// =================== STATE ===================
+let currentFilter = 'all';
+let quizType = 'all';
+let quizQuestions = [];
+let currentQ = 0;
+let answered = [];
+let score = 0;
+
+// =================== INIT ===================
+function init() {
+  renderStudyCards();
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', (i === 0 && tab === 'study') || (i === 1 && tab === 'quiz'));
+  });
+  document.getElementById('study-section').classList.toggle('active', tab === 'study');
+  document.getElementById('quiz-section').classList.toggle('active', tab === 'quiz');
+}
+
+// =================== STUDY MODE ===================
+function renderStudyCards() {
+  const container = document.getElementById('study-cards');
+  const filtered = currentFilter === 'all' ? MCQs : MCQs.filter(q => q.difficulty === currentFilter);
+  container.innerHTML = filtered.map((q, idx) => `
+    <div class="mcq-card ${q.difficulty}" id="card-${q.id}">
+      <div class="card-meta">
+        <span class="q-num">Q${q.id}</span>
+        <span class="diff-tag ${q.difficulty}">${q.difficulty}</span>
+        <span class="chapter-tag">${q.chapter}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <ul class="options-list">
+        ${q.opts.map((o, i) => `
+          <li class="option-item ${i === q.ans ? 'correct-option' : ''}">
+            <span class="opt-letter">${String.fromCharCode(65+i)}.</span>
+            <span>${o}</span>
+          </li>
+        `).join('')}
+      </ul>
+      <div class="answer-box">
+        <div class="ans-label">✓ Correct Answer & Explanation</div>
+        <div class="ans-text"><strong>${String.fromCharCode(65+q.ans)}. ${q.opts[q.ans]}</strong><br>${q.exp}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCards(type, btn) {
+  currentFilter = type;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderStudyCards();
+}
+
+// =================== QUIZ MODE ===================
+function selectQuizType(card) {
+  document.querySelectorAll('.quiz-type-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  quizType = card.dataset.type;
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  const pool = quizType === 'all' ? MCQs : MCQs.filter(q => q.difficulty === quizType);
+  quizQuestions = shuffle(pool);
+  currentQ = 0;
+  answered = new Array(quizQuestions.length).fill(null);
+  score = 0;
+
+  document.getElementById('quiz-setup').style.display = 'none';
+  document.getElementById('quiz-results').style.display = 'none';
+  document.getElementById('quiz-active').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = quizQuestions[currentQ];
+  const total = quizQuestions.length;
+  const pct = Math.round((currentQ / total) * 100);
+
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${currentQ + 1} / ${total}`;
+
+  document.getElementById('quiz-q-meta').innerHTML = `
+    <span class="diff-tag ${q.difficulty}">${q.difficulty}</span>
+    <span class="chapter-tag">${q.chapter}</span>
+    <span class="q-num" style="margin-left:4px">Q${q.id}</span>
+  `;
+  document.getElementById('quiz-q-text').textContent = q.q;
+
+  const optList = document.getElementById('quiz-options');
+  optList.innerHTML = q.opts.map((o, i) => `
+    <li class="quiz-opt" data-idx="${i}" onclick="selectAnswer(${i})">
+      <span class="quiz-opt-letter">${String.fromCharCode(65+i)}.</span>
+      <span>${o}</span>
+    </li>
+  `).join('');
+
+  const feedback = document.getElementById('quiz-feedback');
+  feedback.style.display = 'none';
+  feedback.className = 'quiz-feedback';
+  feedback.textContent = '';
+
+  // Restore previous answer if any
+  if (answered[currentQ] !== null) {
+    applyAnswerStyle(answered[currentQ], q.ans, q.exp, false);
+  }
+
+  const nextBtn = document.getElementById('quiz-next-btn');
+  if (currentQ === quizQuestions.length - 1) {
+    nextBtn.textContent = 'Finish →';
+  } else {
+    nextBtn.textContent = 'Next →';
+  }
+}
+
+function selectAnswer(idx) {
+  if (answered[currentQ] !== null) return;
+  const q = quizQuestions[currentQ];
+  answered[currentQ] = idx;
+  if (idx === q.ans) score++;
+  applyAnswerStyle(idx, q.ans, q.exp, true);
+}
+
+function applyAnswerStyle(chosen, correct, exp, animate) {
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.classList.add('disabled'));
+  opts[chosen].classList.add(chosen === correct ? 'correct' : 'wrong');
+  if (chosen !== correct) opts[correct].classList.add('correct');
+
+  const feedback = document.getElementById('quiz-feedback');
+  if (chosen === correct) {
+    feedback.className = 'quiz-feedback correct';
+    feedback.innerHTML = `✓ Correct! ${exp}`;
+  } else {
+    feedback.className = 'quiz-feedback wrong';
+    feedback.innerHTML = `✗ Incorrect. Correct answer: <strong>${String.fromCharCode(65+correct)}. ${document.querySelectorAll('.quiz-opt')[correct].querySelector('span:last-child').textContent}</strong><br>${exp}`;
+  }
+  feedback.style.display = 'block';
+}
+
+function nextQuestion() {
+  if (currentQ < quizQuestions.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  document.getElementById('quiz-active').style.display = 'none';
+  document.getElementById('quiz-results').style.display = 'block';
+
+  const total = quizQuestions.length;
+  const wrong = total - score;
+  const pct = Math.round((score / total) * 100);
+
+  let grade = '';
+  if (pct >= 90) grade = '🏆 Outstanding!';
+  else if (pct >= 75) grade = '🎉 Great Job!';
+  else if (pct >= 60) grade = '👍 Good effort!';
+  else if (pct >= 40) grade = '📚 Keep studying!';
+  else grade = '💪 More practice needed!';
+
+  const wrongItems = quizQuestions.map((q, i) => {
+    if (answered[i] === q.ans) return null;
+    return `
+      <div class="review-item w">
+        <div class="ri-q">Q${q.id}: ${q.q}</div>
+        <div class="ri-ans">Your answer: ${answered[i] !== null ? String.fromCharCode(65+answered[i]) + '. ' + q.opts[answered[i]] : 'Not answered'} | Correct: ${String.fromCharCode(65+q.ans)}. ${q.opts[q.ans]}</div>
+      </div>
+    `;
+  }).filter(Boolean).join('');
+
+  document.getElementById('results-card').innerHTML = `
+    <div class="results-score">${pct}%</div>
+    <div class="results-label">${grade}</div>
+    <div class="results-stats">
+      <div class="stat-item c"><div class="stat-num">${score}</div><div class="stat-lbl">Correct</div></div>
+      <div class="stat-item w"><div class="stat-num">${wrong}</div><div class="stat-lbl">Wrong</div></div>
+      <div class="stat-item t"><div class="stat-num">${total}</div><div class="stat-lbl">Total</div></div>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:32px">
+      <button class="btn btn-primary" onclick="retakeQuiz()">Retake Quiz</button>
+      <button class="btn btn-secondary" onclick="backToSetup()">Change Difficulty</button>
+    </div>
+    ${wrongItems ? `<div class="review-section"><h3>Questions to Review (${wrong})</h3>${wrongItems}</div>` : '<div style="color:var(--easy);font-weight:700;font-size:1.1rem">🎯 Perfect score! Every answer correct!</div>'}
+  `;
+}
+
+function retakeQuiz() {
+  document.getElementById('quiz-results').style.display = 'none';
+  startQuiz();
+}
+
+function backToSetup() {
+  document.getElementById('quiz-results').style.display = 'none';
+  document.getElementById('quiz-setup').style.display = 'block';
+}
+
+init();
+</script>
+</body>
+</html>
